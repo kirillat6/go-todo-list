@@ -2,20 +2,17 @@ package main
 
 import (
 	"fmt"
-	"net/http"
+	"restapi/http"
+	"restapi/todo"
 )
-
-func tasksHandler (w http.ResponseWriter, r *http.Request) {
-
-}
 
 func main() {
 	fmt.Println("Сервер начал работу")
-	
-	http.HandleFunc("/tasks", tasksHandler)
+	todoList := todo.NewList()
+	httpHandlers := http.NewHttpHandlers(todoList)
 
-	if err := http.ListenAndServe(":9091", nil); err != nil {
-		fmt.Println("Проблемы с подключением к серверу:",err)
-		return
+	httpServer := http.NewHttpServer(httpHandlers)
+	if err := httpServer.StartServer(); err != nil {
+		fmt.Println("failed to start http server:",err)
 	}
 }

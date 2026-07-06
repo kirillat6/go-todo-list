@@ -5,23 +5,28 @@ import "time"
 type Task struct {
 	Title          string    `json:"title"`
 	Description    string    `json:"description"`
-	IsDone         bool      `json:"isDone"`
+	Completed         bool      `json:"completed"`
 	CreatedAt   time.Time `json:"createdAt"`
-	DoneAt *time.Time `json:"doneAt"`
+	CompletedAt *time.Time `json:"completedAt"`
 }
 
 func NewTask(title string, description string) Task {
 	return Task {
 		Title: title,
 		Description: description,
-		IsDone: false,
+		Completed: false,
 		CreatedAt: time.Now(),
-		DoneAt: nil,
+		CompletedAt: nil,
 	}
 }
 
-func (t *Task) Done() {
-	doneTime := time.Now()
-	t.IsDone = true
-	t.DoneAt = &doneTime
+func (t *Task) Complete() {
+	completeTime := time.Now()
+	t.Completed = true
+	t.CompletedAt = &completeTime
+}
+
+func (t *Task) Uncomplete() {
+	t.Completed = false
+	t.CompletedAt = nil
 }
